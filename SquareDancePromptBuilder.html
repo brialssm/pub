@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Square Dance Image Prompt Builder</title>
+<style>
+  :root {
+    --bg:#0b1220; --panel:#0e1a32; --accent:#3ea8ff; --text:#e8eefc; --muted:#a7b5d3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,Arial,sans-serif; background:var(--bg); color:var(--text);}
+  header{padding:22px; text-align:center; border-bottom:1px solid #1f2b4a; background:linear-gradient(180deg, rgba(255,255,255,0.03), transparent);}
+  header h1{margin:0; font-size:1.6rem}
+  header p{margin:.25rem 0 0; color:var(--muted)}
+  main{max-width:1100px; margin:22px auto; padding:0 16px; display:grid; grid-template-columns: 1fr 1fr; gap:16px;}
+  .card{background:var(--panel); border:1px solid #1f2b4a; border-radius:14px; padding:16px; box-shadow:0 6px 32px rgba(0,0,0,.25)}
+  .row{display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; margin-bottom:10px}
+  label{font-size:.9rem; color:var(--muted); display:block; margin-bottom:6px}
+  select, input[type="text"], input[type="number"], textarea{
+    width:100%; padding:10px 12px; border-radius:10px; border:1px solid #243456; background:#0b1427; color:var(--text);
+  }
+  textarea{min-height:200px; resize:vertical}
+  .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
+  button{
+    background:var(--accent); color:#00152b; border:none; padding:10px 14px; border-radius:12px; font-weight:700; cursor:pointer;
+    box-shadow:0 6px 20px rgba(62,168,255,.35);
+  }
+  button.secondary{background:#182846; color:var(--text); box-shadow:none; border:1px solid #2a4378}
+  .toggle{display:flex; align-items:center; gap:10px; margin:6px 0 12px}
+  .small{font-size:.85rem; color:var(--muted)}
+  .pill{display:inline-block; padding:3px 8px; border:1px solid #2a4378; border-radius:999px; color:var(--muted); margin:2px 6px 0 0}
+  .kicker{font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:#86c9ff; margin-bottom:6px}
+  @media (max-width: 960px){ main{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Square Dance Image Prompt Builder</h1>
+  <p>Create consistent, high‑quality prompts for your image generator with simple dropdowns and presets.</p>
+</header>
+
+<main>
+  <section class="card">
+    <div class="kicker">Scene setup</div>
+    <div class="row">
+      <div>
+        <label for="style">Style</label>
+        <select id="style">
+          <option>3D Rendered Cartoon</option>
+          <option>Photo-realistic</option>
+          <option>Vintage Comic Style</option>
+          <option>Cinematic Illustration</option>
+          <option>Watercolor Painting</option>
+          <option>Modern Digital Art</option>
+          <option>Oil Painting</option>
+          <option>Digital Painting</option>
+          <option>Pencil Sketch</option>
+          <option>Ink Drawing</option>
+          <option>Pop Art</option>
+          <option>Low Poly 3D</option>
+          <option>Pixel Art</option>
+          <option>Isometric Illustration</option>
+          <option>Chalkboard Drawing</option>
+          <option>Pastel Drawing</option>
+          <option>Photographic Collage</option>
+          <option>Minimalist Flat Design</option>
+          <option>Line Art</option>
+          <option>Surrealist Painting</option>            
+          <option>Fantasy Concept Art</option>
+          <option>Neon Glow Art</option>
+          <option>Graffiti Street Art</option>
+          <option>Paper Cut Collage</option>
+          <option>Childrens Book Illustration</option>
+          <option>Sticker Style</option>
+        </select>
+      </div>
+      <div>
+        <label for="location">Location</label>
+        <select id="location">
+          <option>grange hall / barn with string lights</option>
+          <option>outdoor festival under lanterns</option>
+          <option>community center dance hall</option>
+          <option>western town street dance</option>
+          <option>Rustic barn with hay bales and string lights</option>
+          <option>Outdoor festival under lanterns</option>
+          <option>County fairground with Ferris wheel in the background</option>
+          <option>Mountain lodge with log beams and stone fireplace</option>
+          <option>Beachside pavilion with ocean sunset</option>
+          <option>Park gazebo surrounded by trees and flowers</option>
+          <option>High school gymnasium decorated for a dance</option>
+          <option>Church fellowship hall with banners</option>
+          <option>Campground clearing with a bonfire nearby</option>
+          <option>Ballroom with chandeliers</option>
+          <option>Small-town main street during a summer festival</option>
+          <option>Riverfront dock with string lights</option>
+          <option>Ranch corral with wooden fencing</option>
+          <option>Harvest festival in an apple orchard</option>
+          <option>Snowy lodge decorated for Christmas</option>
+          <option>Outdoor meadow at sunset with wildflowers</option>
+          <option>Historic grange hall with vintage decor</option>
+          <option>Town square with courthouse in the background</option>
+          <option selected>grange hall / barn with string lights</option>
+
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="num">Number of dancers</label>
+        <select id="num">
+  <option>2 dancers (one couple)</option>
+  <option>4 dancers (half square)</option>
+  <option>8 dancers (full square)</option>
+  <option>8 dancers plus a caller with microphone</option>
+  <option>8 dancers plus live band on a small stage</option>
+  <option>12 dancers (two overlapping squares)</option>
+  <option>16 dancers (two full squares side by side)</option>
+  <option>20+ dancers (large community hall scene)</option>
+  <option>Mixed group of dancers and seated spectators</option>
+  <option>Caller and band only (no dancers, focus on stage)</option>
+  <option>Children and adults dancing together</option>
+  <option>Elderly couples dancing</option>
+  <option>Youth/teen group dancing</option>
+  <option>Caller with dancers on the floor and people chatting on the sidelines</option>
+        </select>
+      </div>
+      <div>
+        <label for="clothes">Clothing style</label>
+        <select id="clothes">
+  <option>Traditional square dance outfits (ruffled skirts, petticoats, crinolines, decorative blouses)</option>
+  <option>Western wear (cowboy boots, western shirts, bolo ties, denim jeans, cowboy hats)</option>
+  <option>Casual modern clothes (t-shirts, jeans, sneakers)</option>
+  <option>Mixed (half casual, half traditional)</option>
+  <option>Vintage 1950s square dance attire (full skirts, polka dots, retro prints)</option>
+  <option>Elegant formal attire (long dresses, dress shirts, suspenders, bow ties)</option>
+  <option>Country fair style (plaid shirts, denim skirts, straw hats)</option>
+  <option>Seasonal costumes (Christmas sweaters, Halloween outfits, patriotic red/white/blue)</option>
+  <option>Festival attire (bright colors, floral crowns, casual party wear)</option>
+  <option>Youth/teen dance outfits (trendy casual, lighter colors)</option>
+  <option>Historical pioneer clothing (bonnets, prairie dresses, suspenders, waistcoats)</option>
+  <option>Club-branded outfits (matching shirts or jackets with logos)</option>
+  <option>Sporty attire (athletic shirts, shorts, comfortable shoes)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="mood">Mood</label>
+        <select id="mood">
+<option>Joyful and energetic</option>
+<option>Lighthearted and comedic</option>
+<option>Romantic and charming</option>
+<option>Nostalgic and rustic</option>
+<option>Festive and celebratory</option>
+<option>Peaceful and relaxed</option>
+<option>Whimsical and playful</option>
+<option>Cheerful and friendly</option>
+<option>Elegant and refined</option>
+<option>Warm and welcoming</option>
+<option>Lively and communal</option>
+<option>Quirky and humorous</option>
+<option>Dramatic and cinematic</option>
+<option>Dreamlike and surreal</option>
+<option>Traditional and formal</option>
+<option>Rustic and down-to-earth</option>
+<option>Magical and enchanting</option>
+<option>Patriotic and spirited</option>
+<option>Seasonal and festive (holiday themed)</option>
+<option>Youthful and carefree</option>
+        </select>
+      </div>
+      <div>
+        <label for="lighting">Lighting</label>
+        <select id="lighting">
+<option>Warm glowing string lights</option>
+<option>Daylight through windows</option>
+<option>Sunset outdoor lighting</option>
+<option>Spotlight on dancers</option>
+<option>Golden hour sunlight</option>
+<option>Soft candlelight glow</option>
+<option>Stage lighting with colored gels</option>
+<option>Bright fluorescent hall lighting</option>
+<option>Twilight with lanterns</option>
+<option>Firelight from a bonfire</option>
+<option>Disco lights with colored beams</option>
+<option>Moonlight streaming through windows</option>
+<option>Overhead rustic chandeliers</option>
+<option>Morning light with long shadows</option>
+<option>Fairy lights twinkling</option>
+<option>Harsh overhead floodlights</option>
+<option>Stained glass light patterns</option>
+<option>Soft ambient glow</option>
+<option>Backlit silhouettes</option>
+<option>Dappled sunlight through trees</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="palette">Color palette</label>
+        <select id="palette">
+          <option selected>bright and colorful</option>
+<option>Bright and colorful</option>
+<option>Navy blue &amp; white accents</option>
+<option>Vintage sepia</option>
+<option>Pastel tones</option>
+<option>Bold neon</option>
+<option>Black and white classic</option>
+<option>Muted earth tones</option>
+<option>High contrast cinematic</option>
+<option>Soft golden hues</option>
+<option>Cool blue moonlit palette</option>
+<option>Autumn harvest colors</option>
+<option>Spring blossoms palette</option>
+<option>Winter frosty blues and whites</option>
+<option>Summer vibrant festival tones</option>
+<option>Monochrome with one accent color</option>
+<option>Retro 1970s color grading</option>
+<option>Polaroid faded tones</option>
+<option>Vivid technicolor style</option>
+<option>Minimalist flat color palette</option>
+<option>Dark and moody tones</option>
+        </select>
+      </div>
+      <div>
+        <label for="format">Format</label>
+        <select id="format">
+          <option selected>Square (1080 × 1080)</option>
+<option>Square (1080 × 1080)</option> <!-- Instagram/Facebook feed posts -->
+<option>Portrait (1080 × 1350)</option> <!-- Instagram feed posts, maximizes screen space -->
+<option>Landscape (1200 × 628)</option> <!-- Facebook link previews & ads -->
+<option>Widescreen (1920 × 1080)</option> <!-- Video thumbnails, reels with cinematic look -->
+<option>Vertical Story (1080 × 1920)</option> <!-- Instagram & Facebook Stories -->
+<option>Reel/TikTok Vertical (1080 × 1920)</option> <!-- Instagram Reels, TikTok, Shorts -->
+<option>Panorama Wide (2560 × 1080)</option> <!-- Facebook cover photo style wide scene -->
+<option>Poster Portrait (1080 × 1920)</option> <!-- General tall flyer-style posts -->
+<option>Carousel Square (1080 × 1080 per slide)</option> <!-- Multi-image posts on Instagram/Facebook -->
+<option>Carousel Portrait (1080 × 1350 per slide)</option> <!-- Taller swipeable multi-posts -->
+        </select>
+      </div>
+    </div>
+
+<div class="row" id="extras-row">
+  <div>
+    <label>Extras (quick picks)</label>
+    <div style="border:1px solid #243456;border-radius:10px;padding:10px;background:#0b1427">
+      <div class="row" style="margin:0;gap:10px">
+        <div>
+          <label for="season">Season / Theme</label>
+          <select id="season">
+            <option value="">None</option>
+            <option>Spring blossoms</option>
+            <option>Summer festival</option>
+            <option>Harvest / Autumn</option>
+            <option>Winter holiday</option>
+            <option>Patriotic (red/white/blue)</option>
+            <option>Halloween</option>
+            <option>Christmas dance</option>
+          </select>
+        </div>
+        <div>
+          <label for="background">Background elements (multi-select)</label>
+          <select id="background" multiple size="6">
+            <option>large windows with blue sky</option>
+            <option>trees in the background</option>
+            <option>string lights across ceiling</option>
+            <option>stage with curtain</option>
+            <option>balcony / loft railings</option>
+            <option>festival tents / booths</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:10px;gap:10px">
+        <div>
+          <label for="decor">Decorations (multi-select)</label>
+          <select id="decor" multiple size="6">
+            <option>hay bales</option>
+            <option>bunting / pennant banners</option>
+            <option>paper lanterns</option>
+            <option>mason jar lights</option>
+            <option>seasonal garlands</option>
+            <option>pumpkins / gourds</option>
+          </select>
+        </div>
+        <div>
+          <label for="props">Props (multi-select)</label>
+          <select id="props" multiple size="6">
+            <option>band instruments on stage</option>
+            <option>PA speakers / mic stands</option>
+            <option>signboard with event name</option>
+            <option>refreshment table</option>
+            <option>coat rack / benches</option>
+            <option>wooden barrel tables</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px">
+        <label class="toggle"><input type="checkbox" id="includeCaller"> Include caller with microphone</label>
+        <label class="toggle"><input type="checkbox" id="includeBand"> Include live band on a small stage</label>
+        <label class="toggle"><input type="checkbox" id="includeSpectators"> Include spectators on the sidelines</label>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <label for="notes">Generator notes (optional)</label>
+    <input id="notes" type="text" placeholder="high detail, natural skin tones, shallow depth of field" />
+  </div>
+</div>
+
+    <div class="toggle">
+      <input type="checkbox" id="bubbles" checked />
+      <label for="bubbles">Include speech bubbles / joke</label>
+    </div>
+    <div id="bubbleBox">
+      <div class="row">
+        <div>
+          <label for="bubble1">Bubble 1 (question)</label>
+          <input id="bubble1" type="text" value="Why don’t square dancers ever get lost?" />
+        </div>
+        <div>
+          <label for="bubble2">Bubble 2 (answer)</label>
+          <input id="bubble2" type="text" value="Because they always find their corner!" />
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button onclick="buildPrompt()">Build Prompt</button>
+      <button class="secondary" onclick="copyPrompt()">Copy to Clipboard</button>
+      <button class="secondary" onclick="downloadPrompt()">Download .txt</button>
+      <span class="pill">Preset:</span>
+      <button class="secondary" onclick="loadExample(1)">Example 1</button>
+      <button class="secondary" onclick="loadExample(2)">Example 2</button>
+    </div>
+    <p class="small">Tip: After building, paste the prompt into your favorite image generator.</p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Generated prompt</div>
+    <textarea id="output" placeholder="Your prompt will appear here..."></textarea>
+    <div style="margin-top:10px" class="small">
+      Legend quick ref: [STYLE], [LOCATION], [NUMBER OF DANCERS], [CLOTHING STYLE], [MOOD], [LIGHTING], [COLOR PALETTE], [FORMAT], [TEXT OR SPEECH BUBBLES]
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id)=>document.getElementById(id);
+const buildPrompt = () => {
+  const style = $("style").value;
+  const loc = $("location").value;
+  const num = $("num").value;
+  const clothes = $("clothes").value;
+  const mood = $("mood").value;
+  const lighting = $("lighting").value;
+  const palette = $("palette").value;
+  const format = $("format").value;
+  const extras = $("extras").value.trim();
+  const notes = $("notes").value.trim();
+  const includeBubbles = $("bubbles").checked;
+  const b1 = $("bubble1").value.trim();
+  const b2 = $("bubble2").value.trim();
+
+  let prompt = `A ${style} image of a lively square dance in a ${loc}, featuring ${num} dancers in ${clothes}. ` +
+               `The atmosphere is ${mood} with ${lighting}${extras ? ", and " + extras : ""}. ` +
+               `The image is ${format} with a ${palette} palette.`;
+  if (includeBubbles && (b1 || b2)){
+    prompt += ` Add speech bubbles with the joke: "${b1}" / "${b2}".`;
+  }
+  if (notes){
+    prompt += ` Generator notes: ${notes}.`;
+  }
+  $("output").value = prompt;
+};
+
+const copyPrompt = async () => {
+  const txt = $("output").value;
+  if (!txt) { alert("Build the prompt first."); return; }
+  try{
+    await navigator.clipboard.writeText(txt);
+    alert("Prompt copied to clipboard!");
+  }catch(e){
+    alert("Could not copy. Select and copy manually.");
+  }
+};
+
+const downloadPrompt = () => {
+  const txt = $("output").value;
+  if (!txt) { alert("Build the prompt first."); return; }
+  const blob = new Blob([txt], {type: "text/plain"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "square_dance_prompt.txt";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+};
+
+const loadExample = (n) => {
+  if (n===1){
+    $("style").value = "3D Rendered Cartoon";
+    $("location").value = "grange hall / barn with string lights";
+    $("num").value = "8 (full square)";
+    $("clothes").value = "traditional square dance outfits (ruffled dresses, western shirts, cowboy boots)";
+    $("mood").value = "joyful and energetic";
+    $("lighting").value = "warm glowing string lights";
+    $("palette").value = "bright and colorful";
+    $("format").value = "Square (1080 × 1080)";
+    $("extras").value = "wooden floor, motion blur on skirts";
+    $("bubbles").checked = true;
+    $("bubble1").value = "Where’s my partner?";
+    $("bubble2").value = "Plot twist: I’m your corner now.";
+    $("notes").value = "sharp focus, Pixar-like polish";
+  } else if (n===2){
+    $("style").value = "Photo-realistic";
+    $("location").value = "outdoor festival under lanterns";
+    $("num").value = "20+ (big community scene)";
+    $("clothes").value = "mixed (half casual, half traditional)";
+    $("mood").value = "lighthearted and comedic";
+    $("lighting").value = "sunset outdoor lighting";
+    $("palette").value = "bright and colorful";
+    $("format").value = "Square (1080 × 1080)";
+    $("extras").value = "wooden dance floor, trees in the background";
+    $("bubbles").checked = true;
+    $("bubble1").value = "Why do square dancers make good friends?";
+    $("bubble2").value = "Because they’re always in your square when you need them!";
+    $("notes").value = "natural skin tones, shallow depth of field";
+  }
+  buildPrompt();
+};
+
+// Initial output
+buildPrompt();
+
+// Toggle bubble inputs
+$("bubbles").addEventListener("change", e => {
+  $("bubbleBox").style.display = e.target.checked ? "block" : "none";
+});
+</script>
+</body>
+</html>
