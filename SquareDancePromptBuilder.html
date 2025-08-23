@@ -33,6 +33,32 @@
   .kicker{font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:#86c9ff; margin-bottom:6px}
   @media (max-width: 960px){ main{grid-template-columns:1fr;} }
 </style>
+<style>
+  /* mini cards for Extras */
+  .subcard{
+    background:#0b1427;
+    border:1px solid #243456;
+    border-radius:10px;
+    padding:12px;
+    box-shadow:0 2px 12px rgba(0,0,0,.18);
+  }
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .grid-3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;}
+  .multiselect{min-height:150px;}
+  @media (max-width: 960px){
+    .grid-2,.grid-3{grid-template-columns:1fr;}
+  }
+</style>
+<style>
+  .subcard{background:#0b1427;border:1px solid #243456;border-radius:10px;padding:12px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .multiselect{min-height:150px}
+  .mini-actions{display:flex;gap:10px;margin:.35rem 0 .25rem}
+  .linkbtn{background:#182846;border:1px solid #2a4378;color:#e8eefc;padding:4px 8px;border-radius:8px;cursor:pointer}
+  @media (max-width:960px){.grid-2{grid-template-columns:1fr}}
+</style>
+
+
 </head>
 <body>
 <header>
@@ -181,6 +207,7 @@
 <option>Spotlight on dancers</option>
 <option>Golden hour sunlight</option>
 <option>Soft candlelight glow</option>
+<option>Daylight outdoors</option>
 <option>Stage lighting with colored gels</option>
 <option>Bright fluorescent hall lighting</option>
 <option>Twilight with lanterns</option>
@@ -244,75 +271,106 @@
       </div>
     </div>
 
-<div class="row" id="extras-row">
-  <div>
-    <label>Extras (quick picks)</label>
-    <div style="border:1px solid #243456;border-radius:10px;padding:10px;background:#0b1427">
-      <div class="row" style="margin:0;gap:10px">
-        <div>
-          <label for="season">Season / Theme</label>
-          <select id="season">
-            <option value="">None</option>
-            <option>Spring blossoms</option>
-            <option>Summer festival</option>
-            <option>Harvest / Autumn</option>
-            <option>Winter holiday</option>
-            <option>Patriotic (red/white/blue)</option>
-            <option>Halloween</option>
-            <option>Christmas dance</option>
-          </select>
-        </div>
-        <div>
-          <label for="background">Background elements (multi-select)</label>
-          <select id="background" multiple size="6">
-            <option>large windows with blue sky</option>
-            <option>trees in the background</option>
-            <option>string lights across ceiling</option>
-            <option>stage with curtain</option>
-            <option>balcony / loft railings</option>
-            <option>festival tents / booths</option>
-          </select>
-        </div>
-      </div>
+<div id="extras-row">
+  <div class="kicker">Extras (quick picks)</div>
 
-      <div class="row" style="margin-top:10px;gap:10px">
-        <div>
-          <label for="decor">Decorations (multi-select)</label>
-          <select id="decor" multiple size="6">
-            <option>hay bales</option>
-            <option>bunting / pennant banners</option>
-            <option>paper lanterns</option>
-            <option>mason jar lights</option>
-            <option>seasonal garlands</option>
-            <option>pumpkins / gourds</option>
-          </select>
-        </div>
-        <div>
-          <label for="props">Props (multi-select)</label>
-          <select id="props" multiple size="6">
-            <option>band instruments on stage</option>
-            <option>PA speakers / mic stands</option>
-            <option>signboard with event name</option>
-            <option>refreshment table</option>
-            <option>coat rack / benches</option>
-            <option>wooden barrel tables</option>
-          </select>
-        </div>
+  <div class="grid-2">
+    <div class="subcard">
+      <label for="season">Season / Theme</label>
+      <div class="mini-actions">
+        <button type="button" class="linkbtn" onclick="clearSingle('season')">Clear</button>
       </div>
+      <select id="season">
+        <option value="">— choose a season (optional) —</option>
+        <option>Spring blossoms</option>
+        <option>Summer festival</option>
+        <option>Harvest / Autumn</option>
+        <option>Winter holiday</option>
+        <option>Patriotic (red/white/blue)</option>
+        <option>Halloween</option>
+        <option>Christmas dance</option>
+      </select>
+    </div>
 
-      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px">
-        <label class="toggle"><input type="checkbox" id="includeCaller"> Include caller with microphone</label>
-        <label class="toggle"><input type="checkbox" id="includeBand"> Include live band on a small stage</label>
-        <label class="toggle"><input type="checkbox" id="includeSpectators"> Include spectators on the sidelines</label>
+    <div class="subcard">
+      <label for="background">Background elements (multi-select)</label>
+      <div class="mini-actions">
+        <button type="button" class="linkbtn" onclick="clearMulti('background')">Clear all</button>
       </div>
+      <select id="background" class="multiselect" multiple size="7">
+        <option>large windows with blue sky</option>
+        <option>trees in the background</option>
+        <option>string lights across ceiling</option>
+        <option>stage with curtain</option>
+        <option>balcony / loft railings</option>
+        <option>festival tents / booths</option>
+        <option>open barn doors with sunset</option>
+      </select>
     </div>
   </div>
 
-  <div>
-    <label for="notes">Generator notes (optional)</label>
-    <input id="notes" type="text" placeholder="high detail, natural skin tones, shallow depth of field" />
+  <div class="grid-2" style="margin-top:12px">
+    <div class="subcard">
+      <label for="decor">Decorations (multi-select)</label>
+      <div class="mini-actions">
+        <button type="button" class="linkbtn" onclick="clearMulti('decor')">Clear all</button>
+      </div>
+      <select id="decor" class="multiselect" multiple size="7">
+        <option>hay bales</option>
+        <option>bunting / pennant banners</option>
+        <option>paper lanterns</option>
+        <option>mason jar lights</option>
+        <option>seasonal garlands</option>
+        <option>pumpkins / gourds</option>
+        <option>balloons and streamers</option>
+      </select>
+    </div>
+
+    <div class="subcard">
+      <label for="props">Props (multi-select)</label>
+      <div class="mini-actions">
+        <button type="button" class="linkbtn" onclick="clearMulti('props')">Clear all</button>
+      </div>
+      <select id="props" class="multiselect" multiple size="7">
+        <option>band instruments on stage</option>
+        <option>PA speakers / mic stands</option>
+        <option>signboard with event name</option>
+        <option>refreshment table</option>
+        <option>coat rack / benches</option>
+        <option>wooden barrel tables</option>
+        <option>ticket/check-in table</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:12px">
+    <div class="subcard">
+      <label>People add-ons</label>
+      <div class="mini-actions">
+        <button type="button" class="linkbtn" onclick="['includeCaller','includeBand','includeSpectators'].forEach(id=>$(id).checked=false)">Clear</button>
+      </div>
+      <div class="toggle" style="margin-top:6px">
+        <input type="checkbox" id="includeCaller"><label for="includeCaller"> Include caller with microphone</label>
+      </div>
+      <div class="toggle">
+        <input type="checkbox" id="includeBand"><label for="includeBand"> Include live band on a small stage</label>
+      </div>
+      <div class="toggle">
+        <input type="checkbox" id="includeSpectators"><label for="includeSpectators"> Include spectators on the sidelines</label>
+      </div>
+    </div>
+
+    <div class="subcard">
+      <label for="notes">Generator notes (optional)</label>
+      <div class="mini-actions">
+        <button type="button" class="linkbtn" onclick="$('notes').value=''">Clear</button>
+      </div>
+      <input id="notes" type="text" placeholder="e.g., high detail, natural skin tones, shallow depth of field">
+    </div>
   </div>
 </div>
+
+
 
     <div class="toggle">
       <input type="checkbox" id="bubbles" checked />
@@ -353,6 +411,16 @@
 
 <script>
 const $ = (id)=>document.getElementById(id);
+const getMulti = (id) => {
+  const el = $(id);
+  const clearSingle = (id) => { const el = $(id); if (el) el.selectedIndex = 0; };
+  const clearMulti  = (id) => { const el = $(id); if (!el) return; for (const o of el.options) o.selected = false; };
+  if (!el || !el.selectedOptions) return [];
+  return Array.from(el.selectedOptions).map(o => o.value.trim()).filter(Boolean);
+
+
+};
+
 const buildPrompt = () => {
   const style = $("style").value;
   const loc = $("location").value;
@@ -362,21 +430,44 @@ const buildPrompt = () => {
   const lighting = $("lighting").value;
   const palette = $("palette").value;
   const format = $("format").value;
-  const extras = $("extras").value.trim();
+
+  // New extras
+  const season = $("season") ? $("season").value : "";
+  const background = getMulti("background");
+  const decor = getMulti("decor");
+  const props = getMulti("props");
+  const includeCaller = $("includeCaller")?.checked;
+  const includeBand = $("includeBand")?.checked;
+  const includeSpectators = $("includeSpectators")?.checked;
+
   const notes = $("notes").value.trim();
   const includeBubbles = $("bubbles").checked;
   const b1 = $("bubble1").value.trim();
   const b2 = $("bubble2").value.trim();
 
-  let prompt = `A ${style} image of a lively square dance in a ${loc}, featuring ${num} dancers in ${clothes}. ` +
-               `The atmosphere is ${mood} with ${lighting}${extras ? ", and " + extras : ""}. ` +
-               `The image is ${format} with a ${palette} palette.`;
-  if (includeBubbles && (b1 || b2)){
+  let prompt =
+    `A ${style} image of a lively square dance in a ${loc}, featuring ${num} dancers in ${clothes}. ` +
+    `The atmosphere is ${mood} with ${lighting}. ` +
+    `The image is ${format} with a ${palette} palette.`;
+
+  // Build Extras sentence only if selected
+  const extrasParts = [];
+  if (season) extrasParts.push(`${season} theme`);
+  if (background.length) extrasParts.push(`background elements: ${background.join(", ")}`);
+  if (decor.length) extrasParts.push(`decorations: ${decor.join(", ")}`);
+  if (props.length) extrasParts.push(`props: ${props.join(", ")}`);
+  if (includeCaller) extrasParts.push(`include a caller with microphone`);
+  if (includeBand) extrasParts.push(`include a live band on a small stage`);
+  if (includeSpectators) extrasParts.push(`spectators on the sidelines`);
+  if (extrasParts.length) prompt += ` Extras: ${extrasParts.join("; ")}.`;
+
+  if (includeBubbles && (b1 || b2)) {
     prompt += ` Add speech bubbles with the joke: "${b1}" / "${b2}".`;
   }
-  if (notes){
+  if (notes) {
     prompt += ` Generator notes: ${notes}.`;
   }
+
   $("output").value = prompt;
 };
 
